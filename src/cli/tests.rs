@@ -71,6 +71,10 @@ fn generated_outputs_are_portable_for_both_mux_ratios() {
         let output = output.join(&name);
         let spice = fs::read_to_string(output.join(format!("{name}.spice"))).unwrap();
         for line in spice.lines() {
+            assert!(
+                !line.starts_with(char::is_whitespace),
+                "indented line in circuit export: {line:?}"
+            );
             let token = line
                 .split_whitespace()
                 .next()

@@ -749,20 +749,20 @@ impl Component for SramTestbench {
             .with_connections([("p", rstb), ("n", vss)])
             .named("Vrstb")
             .add_to(ctx);
-        for i in 0..self.params.sram.addr_width() {
-            ctx.instantiate::<Vpwl>(&Arc::new(waveforms.addr[i].clone()))?
+        for (i, waveform) in waveforms.addr.into_iter().enumerate() {
+            ctx.instantiate::<Vpwl>(&Arc::new(waveform))?
                 .with_connections([("p", addr.index(i)), ("n", vss)])
                 .named(format!("Vaddr_{i}"))
                 .add_to(ctx);
         }
-        for i in 0..self.params.sram.wmask_width() {
-            ctx.instantiate::<Vpwl>(&Arc::new(waveforms.wmask[i].clone()))?
+        for (i, waveform) in waveforms.wmask.into_iter().enumerate() {
+            ctx.instantiate::<Vpwl>(&Arc::new(waveform))?
                 .with_connections([("p", wmask.index(i)), ("n", vss)])
                 .named(format!("Vwmask_{i}"))
                 .add_to(ctx);
         }
-        for i in 0..self.params.sram.data_width {
-            ctx.instantiate::<Vpwl>(&Arc::new(waveforms.din[i].clone()))?
+        for (i, waveform) in waveforms.din.into_iter().enumerate() {
+            ctx.instantiate::<Vpwl>(&Arc::new(waveform))?
                 .with_connections([("p", din.index(i)), ("n", vss)])
                 .named(format!("Vdin_{i}"))
                 .add_to(ctx);
