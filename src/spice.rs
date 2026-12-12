@@ -72,7 +72,7 @@ fn expand(path: &Path, stack: &mut Vec<PathBuf>) -> Result<String> {
             );
         }
         if !matches!(command.as_str(), ".include" | ".inc") {
-            output.push_str(line);
+            output.push_str(line.trim_start());
             output.push('\n');
             continue;
         }
@@ -90,7 +90,7 @@ fn expand(path: &Path, stack: &mut Vec<PathBuf>) -> Result<String> {
     Ok(output)
 }
 
-/// Inline circuit definitions; the simulation testbench supplies device models.
+/// Inline circuit definitions.
 pub fn make_portable(path: &Path) -> Result<()> {
     let output = expand(path, &mut Vec::new())?;
     fs::write(path, output)?;
